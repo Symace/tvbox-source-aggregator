@@ -1,0 +1,27 @@
+name: Build TVBox Docker Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          docker build -t tvbox-source-aggregator:latest .
+
+      - name: Save Docker Image
+        run: |
+          docker save tvbox-source-aggregator:latest \
+            -o tvbox-source-aggregator.tar
+
+      - name: Upload Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvbox-docker-image
+          path: tvbox-source-aggregator.tar
+          retention-days: 7
